@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EloSocial - Área da ONG</title>
+    <link rel="stylesheet" type="text/css" href="estilo.css">
+</head>
+<body>
+    <header>
+        <a class="logo" href="index.html">EloSocial</a>
+        <nav>
+            <a href="index.html">Mapa</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="cadastro.html">Cadastrar ONG</a>
+            <a href="login.html">Área da ONG</a>
+        </nav>
+    </header>
+    <main class="conteudo">
+        <h1>Área da ONG</h1>
+        <p class="texto-suave">Entre para atualizar as informações da sua ONG.</p>
+        <form name="login" class="caixa-form">
+            <div class="grupo">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email">
+            </div>
+            <div class="grupo">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha">
+            </div>
+            <button type="button" id="botao-entrar">Entrar</button>
+            <p id="mensagem-login" class="erro"></p>
+        </form>
+        <p class="texto-suave">Ainda não tem conta? <a href="cadastro.html">Cadastre sua ONG</a>. O acesso é liberado depois que a equipe aprovar.</p>
+    </main>
+    <footer>
+        <p>EloSocial - Projeto acadêmico de Desenvolvimento para Plataformas Web - Unifor</p>
+    </footer>
+    <script src="api.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

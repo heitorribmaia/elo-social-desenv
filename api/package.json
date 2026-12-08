@@ -1,0 +1,16 @@
+{
+  "name": "elosocial-api",
+  "version": "1.0.0",
+  "description": "API do EloSocial (Node.js + Express + Supabase)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "private": true,
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3"
+  }
+}

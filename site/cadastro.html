@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EloSocial - Cadastrar ONG</title>
+    <link rel="stylesheet" type="text/css" href="estilo.css">
+</head>
+<body>
+    <header>
+        <a class="logo" href="index.html">EloSocial</a>
+        <nav>
+            <a href="index.html">Mapa</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="cadastro.html">Cadastrar ONG</a>
+            <a href="login.html">Área da ONG</a>
+        </nav>
+    </header>
+    <main class="conteudo">
+        <h1>Cadastrar ONG</h1>
+        <p class="texto-suave">
+            Preencha os dados abaixo para pedir a inclusão da sua ONG no EloSocial.
+            Nossa equipe confere as informações antes de publicar. Depois de aprovada, a equipe libera o acesso à Área da ONG.
+        </p>
+        <form name="cadastro" class="caixa-form">
+            <div class="grupo">
+                <label for="nome">Nome da ONG</label>
+                <input type="text" id="nome" name="nome">
+            </div>
+            <div class="grupo">
+                <label for="cnpj">CNPJ</label>
+                <input type="text" id="cnpj" name="cnpj" placeholder="00.000.000/0000-00">
+            </div>
+            <div class="grupo">
+                <label for="email">E-mail de contato</label>
+                <input type="email" id="email" name="email">
+            </div>
+            <div class="grupo">
+                <label for="bairro">Bairro</label>
+                <input type="text" id="bairro" name="bairro">
+            </div>
+            <div class="grupo">
+                <label for="area">Área de atuação</label>
+                <select id="area" name="area">
+                    <option value="">-- Selecione uma opção --</option>
+                    <option value="Educação">Educação</option>
+                    <option value="Assistência social">Assistência social</option>
+                    <option value="Meio ambiente">Meio ambiente</option>
+                    <option value="Saúde">Saúde</option>
+                    <option value="Cultura">Cultura</option>
+                </select>
+            </div>
+            <div class="grupo">
+                <label for="descricao">Descrição da ONG</label>
+                <textarea id="descricao" name="descricao" rows="4"></textarea>
+            </div>
+            <div class="grupo grupo-check">
+                <input type="checkbox" id="aceite" name="aceite">
+                <label for="aceite">Declaro que as informações acima são verdadeiras.</label>
+            </div>
+            <button type="button" id="botao-enviar">Enviar solicitação</button>
+        </form>
+        <div id="mensagens" class="caixa-form" style="display:none"></div>
+    </main>
+    <footer>
+        <p>EloSocial - Projeto acadêmico de Desenvolvimento para Plataformas Web - Unifor</p>
+    </footer>
+    <script src="api.js"></script>
+    <script src="cadastro.js"></script>
+</body>
+</html>

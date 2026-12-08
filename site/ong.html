@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EloSocial - Página da ONG</title>
+    <link rel="stylesheet" type="text/css" href="estilo.css">
+</head>
+<body>
+    <header>
+        <a class="logo" href="index.html">EloSocial</a>
+        <nav>
+            <a href="index.html">Mapa</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="cadastro.html">Cadastrar ONG</a>
+            <a href="login.html">Área da ONG</a>
+        </nav>
+    </header>
+    <main class="conteudo">
+        <section id="pagina-ong">
+            <h1 id="ong-nome"></h1>
+            <p>
+                <span class="etiqueta" id="ong-area"></span>
+                <span class="etiqueta" id="ong-bairro"></span>
+            </p>
+            <div class="bloco">
+                <h2>Sobre a ONG</h2>
+                <p id="ong-descricao"></p>
+            </div>
+            <div class="bloco">
+                <h2>Projetos</h2>
+                <ul id="ong-projetos"></ul>
+            </div>
+            <div class="bloco">
+                <h2>Contato</h2>
+                <p id="ong-contato"></p>
+            </div>
+        </section>
+        <section id="nao-encontrada" style="display:none">
+            <h1>ONG não encontrada</h1>
+            <p>Não achamos essa ONG. Volte ao mapa ou ao catálogo e escolha outra.</p>
+        </section>
+        <p><a href="index.html">&larr; Voltar ao mapa</a></p>
+    </main>
+    <footer>
+        <p>EloSocial - Projeto acadêmico de Desenvolvimento para Plataformas Web - Unifor</p>
+    </footer>
+    <script src="api.js"></script>
+    <script src="ong.js"></script>
+</body>
+</html>

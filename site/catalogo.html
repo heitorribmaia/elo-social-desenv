@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EloSocial - Catálogo</title>
+    <link rel="stylesheet" type="text/css" href="estilo.css">
+</head>
+<body>
+    <header>
+        <a class="logo" href="index.html">EloSocial</a>
+        <nav>
+            <a href="index.html">Mapa</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="cadastro.html">Cadastrar ONG</a>
+            <a href="login.html">Área da ONG</a>
+        </nav>
+    </header>
+    <main class="conteudo">
+        <h1>Catálogo de ONGs</h1>
+        <p class="texto-suave">Veja todas as ONGs cadastradas. Use os filtros para encontrar a que procura.</p>
+        <section class="filtros">
+            <input type="text" id="busca-catalogo" placeholder="Buscar por nome ou bairro">
+            <select id="filtro-area">
+                <option value="">Todas as áreas</option>
+                <option value="Educação">Educação</option>
+                <option value="Assistência social">Assistência social</option>
+                <option value="Meio ambiente">Meio ambiente</option>
+                <option value="Saúde">Saúde</option>
+                <option value="Cultura">Cultura</option>
+            </select>
+            <button type="button" id="botao-filtrar">Filtrar</button>
+        </section>
+        <p id="contador" class="texto-suave"></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Bairro</th>
+                    <th>Área de atuação</th>
+                    <th>Página da ONG</th>
+                </tr>
+            </thead>
+            <tbody id="corpo-tabela"></tbody>
+        </table>
+    </main>
+    <footer>
+        <p>EloSocial - Projeto acadêmico de Desenvolvimento para Plataformas Web - Unifor</p>
+    </footer>
+    <script src="api.js"></script>
+    <script src="catalogo.js"></script>
+</body>
+</html>

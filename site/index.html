@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EloSocial - Mapa</title>
+    <link rel="stylesheet" type="text/css" href="estilo.css">
+</head>
+<body>
+    <header>
+        <a class="logo" href="index.html">EloSocial</a>
+        <nav>
+            <a href="index.html">Mapa</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="cadastro.html">Cadastrar ONG</a>
+            <a href="login.html">Área da ONG</a>
+        </nav>
+    </header>
+    <main class="conteudo">
+        <section class="hero">
+            <h1>Encontre iniciativas sociais em Fortaleza</h1>
+            <p class="subtitulo">Descubra organizações e projetos que transformam bairros da cidade.</p>
+            <div class="caixa-busca">
+                <input type="text" id="campo-busca" placeholder="Busque por ONG, área ou bairro">
+                <button type="button" id="botao-limpar" class="botao-claro">Limpar</button>
+                <button type="button" id="botao-buscar">Buscar</button>
+            </div>
+        </section>
+        <section class="area-mapa">
+            <div class="caixa-mapa">
+                <div class="mapa-container">
+                    <img class="fundo" src="mapa.png" alt="Mapa ilustrativo de Fortaleza">
+                    <div id="marcadores"></div>
+                </div>
+            </div>
+            <aside class="caixa-lateral">
+                <div class="cartao">
+                    <p id="dica" class="texto-suave">
+                        Clique em um marcador do mapa ou em uma ONG da lista para ver os detalhes.
+                    </p>
+                    <div id="detalhes" style="display:none">
+                        <h2 id="cartao-nome"></h2>
+                        <p id="cartao-bairro"></p>
+                        <p id="cartao-area"></p>
+                        <a id="cartao-link" class="link-botao" href="ong.html">Conhecer ONG e projetos</a>
+                    </div>
+                </div>
+                <div id="lista" class="lista-ongs"></div>
+            </aside>
+        </section>
+    </main>
+    <footer>
+        <p>EloSocial - Projeto acadêmico de Desenvolvimento para Plataformas Web - Unifor</p>
+    </footer>
+    <script src="api.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
