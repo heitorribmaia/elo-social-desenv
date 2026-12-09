@@ -3,12 +3,6 @@ if (location.port !== "3000") {
     ENDERECO_API = "http://localhost:3000";
 }
 
-// Posição do mapa (limites da imagem mapa.png)
-let LON_MIN = -38.65;
-let LON_MAX = -38.40;
-let LAT_TOPO = -3.68;
-let LAT_BASE = -3.90;
-
 let ongs = [];
 
 function guardarToken(token) {

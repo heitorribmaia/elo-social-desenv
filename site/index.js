@@ -2,18 +2,40 @@ let idSelecionado = null;
 
 let ongsVisiveis = ongs;
 
-let divMarcadores = document.getElementById("marcadores");
 let divLista = document.getElementById("lista");
 let campoBusca = document.getElementById("campo-busca");
 
-function calcularPosicao(ong) {
-    let x = (ong.lon - LON_MIN) / (LON_MAX - LON_MIN) * 100;
-    let y = (LAT_TOPO - ong.lat) / (LAT_TOPO - LAT_BASE) * 100;
-    return { x: x, y: y };
+let mapa = L.map("mapa").setView([-3.7319, -38.5267], 12);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap"
+}).addTo(mapa);
+
+let camadaMarcadores = L.layerGroup().addTo(mapa);
+
+let iconeNormal = L.icon({
+    iconUrl: "pino.png",
+    iconSize: [34, 34],
+    iconAnchor: [17, 34]
+});
+let iconeAtivo = L.icon({
+    iconUrl: "pino-ativo.png",
+    iconSize: [46, 46],
+    iconAnchor: [23, 46]
+});
+
+function ajustarMapa(lista) {
+    if (lista.length === 0) {
+        return;
+    }
+    let pontos = lista.map(function (ong) {
+        return [ong.lat, ong.lon];
+    });
+    mapa.fitBounds(pontos, { padding: [50, 50], maxZoom: 14 });
 }
 
 function desenhar(lista) {
-    divMarcadores.textContent = "";
+    camadaMarcadores.clearLayers();
     divLista.textContent = "";
 
     if (lista.length === 0) {
@@ -26,27 +48,20 @@ function desenhar(lista) {
 
     lista.forEach(function (ong) {
 
-        let pino = document.createElement("img");
-        let pos = calcularPosicao(ong);
-        pino.setAttribute("alt", ong.nome);
-        pino.setAttribute("title", ong.nome);
-        pino.style.left = pos.x + "%";
-        pino.style.top = pos.y + "%";
-
-        if (ong.id === idSelecionado) {
-            pino.setAttribute("src", "pino-ativo.png");
-            pino.setAttribute("class", "marcador marcador-ativo");
-        } else {
-            pino.setAttribute("src", "pino.png");
-            pino.setAttribute("class", "marcador");
-        }
-        pino.onclick = function () {
+        let ativo = ong.id === idSelecionado;
+        let marcador = L.marker([ong.lat, ong.lon], {
+            title: ong.nome,
+            alt: ong.nome,
+            icon: ativo ? iconeAtivo : iconeNormal,
+            zIndexOffset: ativo ? 1000 : 0
+        });
+        marcador.on("click", function () {
             selecionar(ong.id);
-        };
-        divMarcadores.appendChild(pino);
+        });
+        camadaMarcadores.addLayer(marcador);
 
         let item = document.createElement("div");
-        if (ong.id === idSelecionado) {
+        if (ativo) {
             item.setAttribute("class", "item-lista selecionado");
         } else {
             item.setAttribute("class", "item-lista");
@@ -80,6 +95,7 @@ function selecionar(id) {
     document.getElementById("detalhes").style.display = "block";
 
     desenhar(ongsVisiveis);
+    mapa.panTo([ong.lat, ong.lon]);
 }
 
 function buscar() {
@@ -107,6 +123,7 @@ function buscar() {
     }
 
     desenhar(encontradas);
+    ajustarMapa(encontradas);
 }
 
 document.getElementById("botao-buscar").onclick = buscar;
@@ -127,6 +144,7 @@ window.onload = async function () {
         ongs = await chamarApi("GET", "/ongs");
         ongsVisiveis = ongs;
         desenhar(ongs);
+        ajustarMapa(ongs);
     } catch (erro) {
         let aviso = document.createElement("p");
         aviso.textContent = erro.message;
